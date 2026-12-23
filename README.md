@@ -1,636 +1,137 @@
-🩸 Quick Blood
+# Quick Blood
 
-Smart Blood Donation \& Donor Management System
+Smart Blood Donation and Donor Management System
 
-Quick Blood is a Blood Donation \& Donor Management System designed to efficiently manage donors, recipients, hospitals, blood banks, donations, blood inventory, and emergency blood requests through a centralized MySQL database.
+Quick Blood is a centralized MySQL-based blood donation and donor management system designed to manage donors, recipients, hospitals, blood banks, blood inventory, donations, and blood requests. It helps healthcare organizations maintain accurate records, monitor stock availability, and process emergency and routine blood requests efficiently.
 
+## Project Objectives
 
+- Register and manage blood donors and their donation history
+- Maintain recipient records and track blood request statuses
+- Support hospitals in raising, tracking, and receiving blood requests
+- Enable blood banks to manage stock levels, accept donations, and fulfill requests
+- Maintain data integrity and consistency across relational records
 
-The system helps healthcare organizations maintain accurate blood records, track donations, manage inventory, and fulfill blood requests quickly and efficiently.
+## System Modules
 
+### Donor Management
+Stores donor profiles, blood groups, contact details, city information, and donation history.
 
+### Recipient Management
+Supports registering blood requirements, submitting requests, tracking approval statuses, and coordinating with hospitals.
 
-🎯 Project Objective
+### Hospital Management
+Handles raising blood requests, monitoring approvals, receiving supplied units, and retaining request records.
 
-The main objective of Quick Blood is to provide a centralized platform to:
+### Blood Bank Management
+Manages storage inventory, incoming donations, request fulfillment, and stock monitoring.
 
+### Blood Inventory Management
+Tracks available blood groups, unit counts, and blood bank storage allocations.
 
+## User Roles
 
-Register and manage blood donors
+- Donor: Donate blood, view donation history, and maintain personal records.
+- Hospital: Request blood units, track request status, and receive fulfilled supplies.
+- Blood Bank: Manage stock, accept donations, process requests, and supply hospitals.
+- Administrator: Oversee donors, recipients, hospitals, blood banks, inventory, donations, and requests.
 
-Maintain recipient information
+## Database Design
 
-Manage blood banks and hospitals
+Built with MySQL and organized around interconnected relational tables:
 
-Track blood donations
+| Table Name | Purpose |
+| --- | --- |
+| `blood_groups` | Stores blood group definitions |
+| `donors` | Stores donor information |
+| `recipients` | Stores recipient information |
+| `hospitals` | Stores hospital details |
+| `blood_banks` | Stores blood bank details |
+| `donations` | Stores donation records |
+| `blood_inventory` | Stores blood stock levels |
+| `requests` | Stores blood requests |
+| `donation_log` | Stores donation audit logs |
 
-Monitor blood inventory
+## Database Features
 
-Process blood requests
+### Keys and Constraints
+Uses primary keys, foreign keys, validation rules, and transaction safety to maintain referential integrity across donors, recipients, hospitals, blood banks, donations, requests, and inventory.
 
-Improve blood availability management
+### Indexes
+Improves query performance on frequently accessed fields such as donor blood group, request status, hospital records, and blood bank entries.
 
-Maintain data accuracy and consistency
+### Views
+- `view_donor_details`: Donor name, blood group, city, and last donation date
+- `view_blood_stock`: Blood bank name, blood group, and available units
+- `view_donation_history`: Donation records with donor and blood bank context
+- `view_pending_requests`: Active pending blood requests
+- `view_total_donations`: Aggregated donations per donor
+- `view_request_fulfilment`: Request fulfillment status and details
 
-The system is designed to support real-world blood donation activities and emergency blood requirements.
+### Stored Procedures
+- `sp_get_donor_history()`
+- `sp_available_blood()`
+- `sp_pending_requests()`
+- `sp_donors_by_city()`
+- `sp_bloodbank_stock()`
+- `sp_approve_request()`
 
+### Triggers
+| Trigger Name | Purpose |
+| --- | --- |
+| `trg_log_donation` | Logs new donation entries automatically |
+| `trg_add_stock_on_donation` | Increments inventory when a donation is recorded |
+| `trg_reduce_stock_on_complete` | Decrements inventory when a request is completed |
+| `trg_prevent_negative_units` | Blocks inventory counts from dropping below zero |
 
+## Query Bank
 
-🏥 System Modules
+- Level 1 (Simple): Listing donors, blood banks, and pending requests
+- Level 2 (Intermediate): Donation details, blood availability reports, and donor counts by city
+- Level 3 (Complex): Top donor analysis, blood stock analysis, and request fulfillment reports
 
-👨‍🦰 Donor Management
+## Entity Relationship Model
 
-The donor module stores:
+```text
+blood_groups -> donors -> donations -> blood_banks -> blood_inventory
+recipients -> requests -> hospitals -> blood_banks
+```
 
+The full ER diagram is stored in the repository as `Quick_Blood_ER_Diagram.png`.
 
+## Technologies Used
 
-Donor Details
+- MySQL
+- MySQL Workbench
 
-Blood Group
+## Project Structure
 
-Contact Information
-
-Donation History
-
-City Information
-
-🧑 Patient \& Recipient Management
-
-Recipients can:
-
-
-
-Register blood requirements
-
-Submit blood requests
-
-Track request status
-
-Connect with hospitals
-
-🏨 Hospital Management
-
-Hospitals can:
-
-
-
-Raise blood requests
-
-Track request approvals
-
-Receive blood from blood banks
-
-Maintain request records
-
-🩸 Blood Bank Management
-
-Blood banks can:
-
-
-
-Maintain inventory
-
-Accept donations
-
-Fulfill requests
-
-Monitor blood stock levels
-
-📦 Blood Inventory Management
-
-The inventory module manages:
-
-
-
-Blood Group Availability
-
-Blood Stock Information
-
-Available Units
-
-Blood Bank Storage Records
-
-👥 User Roles
-
-🩸 Donor
-
-A donor can:
-
-
-
-Donate blood
-
-Maintain donation records
-
-Check donation history
-
-🏥 Hospital
-
-A hospital can:
-
-
-
-Request blood units
-
-Track request status
-
-Receive blood from blood banks
-
-🏦 Blood Bank
-
-A blood bank can:
-
-
-
-Manage blood stock
-
-Accept donations
-
-Process requests
-
-Supply blood to hospitals
-
-🔐 Administrator
-
-The administrator manages:
-
-
-
-Donors
-
-Recipients
-
-Hospitals
-
-Blood Banks
-
-Blood Inventory
-
-Donations
-
-Requests
-
-🗄️ Database Design
-
-The project is built using MySQL and consists of multiple interconnected tables.
-
-
-
-Core Tables
-
-Table Name	Purpose
-
-blood\_groups	Stores blood group details
-
-donors	Stores donor information
-
-recipients	Stores recipient data
-
-hospitals	Stores hospital information
-
-blood\_banks	Stores blood bank details
-
-donations	Stores donation records
-
-blood\_inventory	Stores blood stock details
-
-requests	Stores blood requests
-
-donation\_log	Stores donation logs
-
-🔗 Database Features
-
-✅ Tables
-
-The system uses relational database tables to store and manage blood donation information.
-
-
-
-✅ Primary Keys \& Foreign Keys
-
-Used to maintain relationships between:
-
-
-
-Donors
-
-Recipients
-
-Hospitals
-
-Blood Banks
-
-Donations
-
-Requests
-
-Inventory
-
-✅ Indexes
-
-Indexes improve database performance for frequently searched data.
-
-
-
-Examples:
-
-
-
-Donor Blood Group
-
-Request Status
-
-Hospital Information
-
-Blood Bank Records
-
-✅ Views
-
-The system includes reusable views:
-
-
-
-view\_donor\_details
-
-Displays:
-
-
-
-Donor Name
-
-Blood Group
-
-City
-
-Last Donation Date
-
-view\_blood\_stock
-
-Displays:
-
-
-
-Blood Bank Name
-
-Blood Group
-
-Available Units
-
-view\_donation\_history
-
-Displays:
-
-
-
-Donation Details
-
-Donor Information
-
-Blood Bank Information
-
-view\_pending\_requests
-
-Displays all pending blood requests.
-
-
-
-view\_total\_donations
-
-Displays donor-wise total donations.
-
-
-
-view\_request\_fulfilment
-
-Displays request fulfillment information.
-
-
-
-✅ Stored Procedures
-
-The project contains reusable stored procedures:
-
-
-
-sp\_get\_donor\_history()
-
-sp\_available\_blood()
-
-sp\_pending\_requests()
-
-sp\_donors\_by\_city()
-
-sp\_bloodbank\_stock()
-
-sp\_approve\_request()
-
-Features
-
-Search donor history
-
-Check blood availability
-
-Find pending requests
-
-Search donors by city
-
-Check blood bank stock
-
-Approve requests
-
-✅ Triggers
-
-Automatic triggers are used for maintaining data integrity.
-
-
-
-Implemented Triggers
-
-trg\_log\_donation
-
-Automatically logs donations.
-
-
-
-trg\_add\_stock\_on\_donation
-
-Updates inventory when blood is donated.
-
-
-
-trg\_reduce\_stock\_on\_complete
-
-Reduces stock after request completion.
-
-
-
-trg\_prevent\_negative\_units
-
-Prevents inventory values from becoming negative.
-
-
-
-📊 Query Bank
-
-The project contains SQL queries categorized into multiple levels.
-
-
-
-Level 1 – Simple Queries
-
-Examples:
-
-
-
-Display donors
-
-Display blood banks
-
-Display pending requests
-
-Level 2 – Intermediate Queries
-
-Examples:
-
-
-
-Donation details
-
-Blood availability reports
-
-Donor count by city
-
-Level 3 – Complex Queries
-
-Examples:
-
-
-
-Top Donor Analysis
-
-Blood Stock Analysis
-
-Request Fulfillment Reports
-
-🧩 Entity Relationship Diagram
-
-The system follows the relationship model below:
-
-
-
-Blood Groups
-
-&#x20;     ↓
-
-&#x20;   Donors
-
-&#x20;     ↓
-
-&#x20; Donations
-
-&#x20;     ↓
-
-&#x20;Blood Banks
-
-&#x20;     ↓
-
-Blood Inventory
-
-
-
-
-
-Recipients
-
-&#x20;     ↓
-
-&#x20;  Requests
-
-&#x20;     ↓
-
-&#x20; Hospitals
-
-&#x20;     ↓
-
-&#x20;Blood Banks
-
-The complete ER Diagram is included in the repository.
-
-
-
-🛠️ Technologies Used
-
-Database
-
-MySQL
-
-MySQL Workbench
-
-📁 Project Structure
-
+```text
 Quick-Blood/
-
-│
-
-├── quick\_blood\_db\_.txt
-
-├── Quick\_Blood\_ER\_Diagram.png
-
+├── quick_blood_db_.txt
+├── Quick_Blood_ER_Diagram.png
 └── README.md
+```
 
-quick\_blood\_db\_.txt
+- `quick_blood_db_.txt`: Database creation script, table definitions, sample data, indexes, views, stored procedures, triggers, and query bank
+- `Quick_Blood_ER_Diagram.png`: Entity relationship diagram
 
-Contains:
+## Roadmap
 
+1. Database Layer (Completed): Schema, ER diagram, sample data, indexes, views, procedures, and triggers
+2. Python Backend: MySQL connectivity, service layer, and business logic
+3. Flask REST API: Authentication and endpoints for donors, recipients, blood banks, hospitals, and requests
+4. Frontend: React dashboard for donor, inventory, and request management
+5. Full-Stack Integration: Connecting React, Flask, Python services, and MySQL
 
+## Security and Integrity
 
-Database Creation
+The database enforces foreign keys, constraints, validation, and trigger-based stock guards. Planned application layers will add authentication, authorization, password hashing, and secured API access.
 
-Table Creation
+## Project Status
 
-Sample Data
+Current stage: MySQL database development completed. Planned next phase is a Python, Flask, and React full-stack application.
 
-Indexes
-
-Views
-
-Stored Procedures
-
-Triggers
-
-Query Bank
-
-Quick\_Blood\_ER\_Diagram.png
-
-Contains:
-
-
-
-Complete Entity Relationship Diagram
-
-🚀 Future Development
-
-Phase 1 — Database ✅
-
-Database Design
-
-ER Diagram
-
-Table Creation
-
-Sample Data
-
-Indexes
-
-Views
-
-Stored Procedures
-
-Triggers
-
-Phase 2 — Python Backend
-
-MySQL Connectivity
-
-Business Logic
-
-Service Layer
-
-Phase 3 — Flask REST API
-
-Authentication
-
-Donor APIs
-
-Recipient APIs
-
-Blood Bank APIs
-
-Hospital APIs
-
-Request APIs
-
-Phase 4 — Frontend
-
-React Application
-
-Dashboard
-
-Donor Management
-
-Inventory Management
-
-Request Tracking
-
-Phase 5 — Full Stack Integration
-
-React Frontend
-
-&#x20;     ↓
-
-&#x20;Flask REST API
-
-&#x20;     ↓
-
-&#x20;Python Backend
-
-&#x20;     ↓
-
-&#x20;MySQL Database
-
-🔒 Data Integrity \& Security
-
-The database implements:
-
-
-
-Foreign Key Constraints
-
-Data Validation
-
-Trigger-Based Protection
-
-Inventory Control
-
-Transaction Safety
-
-Future application development will include:
-
-
-
-Authentication
-
-Authorization
-
-Password Hashing
-
-Secure API Access
-
-**📌 Project Status**
-
-Current Stage: MySQL Database Development ✅
-
-The database schema, tables, relationships, sample data, indexes, views, stored procedures, triggers, and query bank have been successfully implemented.
-
-
-
-Future development will extend the system into a complete:
-
-
-
-Python + Flask + React Full-Stack Application
-
-
-
-👨‍💻 Developer
+## Author
 
 Ratnala Deepak
-
-Project: Quick Blood - Smart Blood Donation \& Donor Management System
-
-
-
-⭐ Project Vision
-
-Quick Blood aims to bridge the gap between donors, blood banks, hospitals, and recipients through a reliable, scalable, and efficient blood donation management platform.
-
