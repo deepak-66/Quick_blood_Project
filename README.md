@@ -12,6 +12,9 @@ Quick Blood is a centralized MySQL-based blood donation and donor management sys
 - Enable blood banks to manage stock levels, accept donations, and fulfill requests
 - Maintain data integrity and consistency across relational records
 
+#ER Digram
+<img src="https://github.com/deepak-66/Quick_blood_Project/blob/main/quick_blood_er_diagram.png?raw=true" alt="">
+
 ## System Modules
 
 ### Donor Management
